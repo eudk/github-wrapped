@@ -1,0 +1,23 @@
+{
+  "name": "github-wrapped",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Your year on GitHub as a set of cards. Type a username, get the numbers, the streaks and a picture to share. Public data only, no sign-in.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node serve.js",
+    "test": "node --test"
+  },
+  "repository": "github:eudk/github-wrapped",
+  "keywords": [
+    "github",
+    "wrapped",
+    "year-in-review",
+    "stats",
+    "commits"
+  ]
+}

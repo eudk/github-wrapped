@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GitHub Wrapped</title>
+  <meta name="description" content="Your year on GitHub as a set of cards. Type a username, get the numbers, the streaks and a picture to share.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0a0a0c">
+  <!-- The page may only load its own files, show avatars and talk to the GitHub API. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https://avatars.githubusercontent.com; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236d4dff'/%3E%3Ccircle cx='13' cy='14' r='8' fill='%23c9f73a'/%3E%3Crect x='15' y='15' width='11' height='11' rx='3' fill='%23ff4f9b'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <section class="landing" id="landing">
+      <div class="shapes" aria-hidden="true">
+        <span class="shape shape--disc"></span>
+        <span class="shape shape--ring"></span>
+        <span class="shape shape--block"></span>
+      </div>
+
+      <div class="landing__inner">
+        <p class="wordmark">GitHub Wrapped</p>
+        <h1 class="landing__title">Your year on GitHub, <span class="mark">wrapped.</span></h1>
+        <p class="landing__lead">Type a username. Get the numbers, the streaks and a card to share. Public activity only, no sign-in.</p>
+
+        <form class="lookup" id="lookup" novalidate>
+          <div class="lookup__row">
+            <label class="lookup__field">
+              <span class="sr-only">GitHub username</span>
+              <span class="lookup__at" aria-hidden="true">@</span>
+              <input id="user" name="user" type="text" placeholder="eudk" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="100">
+            </label>
+            <label class="lookup__year">
+              <span class="sr-only">Year</span>
+              <select id="year" name="year"></select>
+            </label>
+            <button class="button button--go" id="go" type="submit">Wrap it</button>
+          </div>
+
+          <p class="lookup__status" id="status" role="status" aria-live="polite"></p>
+
+        </form>
+
+        <p class="landing__demo"><a href="?demo=1" id="demo-link">See a demo with made-up data</a></p>
+      </div>
+    </section>
+
+    <section class="results" id="results" hidden></section>
+  </main>
+
+  <footer class="footer">
+    <p>Not affiliated with GitHub. Data goes from the GitHub API straight to this page and is not sent anywhere else.</p>
+  </footer>
+
+  <dialog class="share" id="share" aria-labelledby="share-title">
+    <div class="share__head">
+      <h2 id="share-title">Your share card</h2>
+      <button class="share__close" id="share-close" type="button" aria-label="Close">&times;</button>
+    </div>
+    <img class="share__image" id="share-image" alt="" width="1080" height="1350">
+    <div class="share__actions">
+      <a class="button" id="share-download" href="#" download>Download PNG</a>
+      <button class="button button--ghost" id="share-copy" type="button">Copy link</button>
+    </div>
+  </dialog>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
